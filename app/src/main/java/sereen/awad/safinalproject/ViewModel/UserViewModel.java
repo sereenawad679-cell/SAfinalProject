@@ -1,6 +1,7 @@
 package sereen.awad.safinalproject.ViewModel;
 
 import android.app.Application;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -8,6 +9,7 @@ import androidx.lifecycle.LiveData;
 
 import java.util.List;
 
+import sereen.awad.safinalproject.ViewPkg.RegisterActivity;
 import sereen.awad.safinalproject.model.MyUserTable.MyUser;
 import sereen.awad.safinalproject.repositories.UserRepository;
 

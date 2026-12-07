@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,6 +28,54 @@ public class RegisterActivity extends AppCompatActivity {
     private EditText etPhone;
     private Button btnRegister;
     private UserViewModel userViewModel;
+
+    public EditText getEtFullName() {
+        return etFullName;
+    }
+
+    public EditText getEtEmail() {
+        return etEmail;
+    }
+
+    public EditText getEtPassword() {
+        return etPassword;
+    }
+
+    public EditText getEtPhone() {
+        return etPhone;
+    }
+
+    public Button getBtnRegister() {
+        return btnRegister;
+    }
+
+    public UserViewModel getUserViewModel() {
+        return userViewModel;
+    }
+
+    public void setUserViewModel(UserViewModel userViewModel) {
+        this.userViewModel = userViewModel;
+    }
+
+    public void setBtnRegister(Button btnRegister) {
+        this.btnRegister = btnRegister;
+    }
+
+    public void setEtPhone(EditText etPhone) {
+        this.etPhone = etPhone;
+    }
+
+    public void setEtPassword(EditText etPassword) {
+        this.etPassword = etPassword;
+    }
+
+    public void setEtEmail(EditText etEmail) {
+        this.etEmail = etEmail;
+    }
+
+    public void setEtFullName(EditText etFullName) {
+        this.etFullName = etFullName;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,7 +146,22 @@ public class RegisterActivity extends AppCompatActivity {
 //            startActivity(intent);
                 finish();
             }
-        }
+        //LiveData<MyUser> الخطوة 4 المباشرة
+        //ارسال طلب التسجيل والمراقبة
+        UserViewModel.RegisterUser(new MyUser().observe(this, user -> {
+            if(user != null){
+                //الخطوة 6أ: نجاح التسجيل
+        ٍString welcomeMsg= "Your registration is successful";
+                if(user.getFullName() != null){
+                    welcomeMsg += "Welcome" + user.getFullName();
+                }
+                Toast.makeText(RegisterActivity.this, welcomeMsg, Toast.LENGTH_LONG).show();
+                finish();//إغلاق شاشة التسجيل بعد النجاح
+            }else
+                //الخطوة 6ب: فشل التسجيل
+                Toast.makeText(RegisterActivity.this, "Registration failed", Toast.LENGTH_LONG).show();
+    });
+    }
     // 1. فحص البريد الإلكتروني
     public static boolean isValidEmail(String email) {
         if (email == null) return false;
@@ -123,7 +187,7 @@ public class RegisterActivity extends AppCompatActivity {
 //        //تفعيل نشاط/شاشة جديدة بواسطة Intent
 //        startActivity(i);
 //    }
-
     }
+
 
 

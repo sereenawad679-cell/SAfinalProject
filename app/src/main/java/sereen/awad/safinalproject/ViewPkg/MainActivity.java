@@ -1,5 +1,6 @@
 package sereen.awad.safinalproject.ViewPkg;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -9,6 +10,7 @@ import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -80,19 +82,48 @@ public class MainActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {//دهس عملية معالجة حدث اختيار من القائمة
         if (item.getItemId() == R.id.itemSettings) {
             Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
-            Intent i=new Intent(MainActivity.this,SettingsActivity.class);
+            Intent i = new Intent(MainActivity.this, SettingsActivity.class);
             startActivity(i);
         }
         if (item.getItemId() == R.id.itemSignOut) {
             Toast.makeText(this, "Sign Out", Toast.LENGTH_SHORT).show();
-            Intent i=new Intent(MainActivity.this,SignOutActivity.class);
+            Intent i = new Intent(MainActivity.this, SignOutActivity.class);
             startActivity(i);
         }
         if (item.getItemId() == R.id.itemHistory) {
             Toast.makeText(this, "History", Toast.LENGTH_SHORT).show();
-            Intent i=new Intent(MainActivity.this,HistoryActivity.class);
+            Intent i = new Intent(MainActivity.this, HistoryActivity.class);
             startActivity(i);
         }
         return true;
+    }
+
+    /**
+     * بناء ديالوج *
+     */
+    public void showYesNoDialog() {
+        // تجهيز بناء شباك حوار "ديالوغ" يتلقى بارمتر مؤشر للنشاط (اكتيفيتي) الحالي
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Log out");//تحديد العنوان
+        builder.setMessage("Are you sure?");//تحدي فحوى الشباك
+        //الضغط على الزر ومعالجة الحدث
+        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                //معالجة حدث للموافقة
+                Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
+
+        builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
+        AlertDialog dialog = builder.create();//all thi dialog.show();//بناء شباك الحوار-ديالوغ
+        dialog.show();
     }
 }
