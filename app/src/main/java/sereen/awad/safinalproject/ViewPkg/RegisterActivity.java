@@ -78,6 +78,18 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     @Override
+    public String toString() {
+        return "RegisterActivity{" +
+                "etFullName=" + etFullName +
+                ", etEmail=" + etEmail +
+                ", etPassword=" + etPassword +
+                ", etPhone=" + etPhone +
+                ", btnRegister=" + btnRegister +
+                ", userViewModel=" + userViewModel +
+                '}';
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
@@ -100,7 +112,6 @@ public class RegisterActivity extends AppCompatActivity {
         String fullName = etFullName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
-
         String phone = etPhone.getText().toString().trim();
         if (fullName.isEmpty()) {
             etFullName.setError("Full name is required");
@@ -146,12 +157,13 @@ public class RegisterActivity extends AppCompatActivity {
 //            startActivity(intent);
                 finish();
             }
+            MyUser newUser = new MyUser(fullName, email, password, phone);
         //LiveData<MyUser> الخطوة 4 المباشرة
         //ارسال طلب التسجيل والمراقبة
-        UserViewModel.RegisterUser(new MyUser().observe(this, user -> {
+            UserViewModel.registerUser(newUser).observe(this, user -> {
             if(user != null){
                 //الخطوة 6أ: نجاح التسجيل
-        ٍString welcomeMsg= "Your registration is successful";
+        String welcomeMsg= "Your registration is successful";
                 if(user.getFullName() != null){
                     welcomeMsg += "Welcome" + user.getFullName();
                 }

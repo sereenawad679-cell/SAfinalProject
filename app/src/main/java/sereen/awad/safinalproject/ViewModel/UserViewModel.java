@@ -32,9 +32,11 @@ public class UserViewModel extends AndroidViewModel {
     public UserViewModel(@NonNull Application application) {
         super(application);
         repository = new UserRepository(application);
-        allUsers = repository.getAllUsers();
     }
 
+  public LiveData<MyUser>registerUser(MyUser user) {
+        return repository.registerUser(user);
+  }
     /*
      * جلب جميع المستخدمين كـ LiveData لمراقبتها من واجهة المستخدم.
      *

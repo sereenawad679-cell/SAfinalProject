@@ -22,6 +22,7 @@ public class MyUser {
     /** البريد الإلكتروني للمستخدم */
     public String email;
 
+
     /** رقم الهاتف للمستخدم */
     public String Phone;
 
@@ -95,4 +96,11 @@ public class MyUser {
 
     public void setFirestoreUid(String uid) {
     }
+    public MyUser(String fullName , String email , String passw , String Phone) {
+        this.email=email;
+        this.passw=passw;
+        this.Phone=Phone;
+    this.fullName = fullName;
+    }
+
 }

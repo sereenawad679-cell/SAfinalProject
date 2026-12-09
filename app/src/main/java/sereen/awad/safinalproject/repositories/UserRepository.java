@@ -38,11 +38,11 @@ public class UserRepository {
     /** كائن Firebase Firestore المسؤول عن قراءة وكتابة بيانات المستخدمين في قاعدة البيانات السحابية.   */
     private final FirebaseFirestore db;
 
-    /**
-     * المُنشئ (Constructor) - يهيئ اتصالات Firebase.
+    /*     * المُنشئ (Constructor) - يهيئ اتصالات Firebase.
      *
      * @param application كائن التطبيق (Application) - غير مستخدم حالياً لكن يُحفظ ليتوافق مع نمط المستودعات.
      */
+
     public UserRepository(Application application) {
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
