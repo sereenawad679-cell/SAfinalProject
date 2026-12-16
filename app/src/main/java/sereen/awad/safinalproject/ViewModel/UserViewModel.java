@@ -37,7 +37,11 @@ public class UserViewModel extends AndroidViewModel {
   public LiveData<MyUser>registerUser(MyUser user) {
         return repository.registerUser(user);
   }
-    /*
+    public LiveData<MyUser> login(String email, String password) {
+        return repository.login(email, password);
+    }
+
+        /*
      * جلب جميع المستخدمين كـ LiveData لمراقبتها من واجهة المستخدم.
      *
      * @return قائمة بجميع المستخدمين محدثة تلقائياً.
@@ -142,5 +146,6 @@ public class UserViewModel extends AndroidViewModel {
     public void deleteUserById(long keyId) {
         repository.deleteUserById(keyId);
     }
+
 
 }

@@ -96,7 +96,7 @@ public class MyUser {
 
     public void setFirestoreUid(String uid) {
     }
-    public MyUser(String fullName , String email , String passw , String Phone) {
+    public  MyUser(String fullName , String email , String passw , String Phone) {
         this.email=email;
         this.passw=passw;
         this.Phone=Phone;

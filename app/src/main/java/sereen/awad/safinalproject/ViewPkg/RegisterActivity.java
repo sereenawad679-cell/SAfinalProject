@@ -160,7 +160,7 @@ public class RegisterActivity extends AppCompatActivity {
             MyUser newUser = new MyUser(fullName, email, password, phone);
         //LiveData<MyUser> الخطوة 4 المباشرة
         //ارسال طلب التسجيل والمراقبة
-            UserViewModel.registerUser(newUser).observe(this, user -> {
+            userViewModel.registerUser(newUser).observe(this, user -> {
             if(user != null){
                 //الخطوة 6أ: نجاح التسجيل
         String welcomeMsg= "Your registration is successful";
