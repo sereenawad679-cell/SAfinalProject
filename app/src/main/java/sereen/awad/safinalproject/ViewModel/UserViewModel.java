@@ -29,9 +29,10 @@ public class UserViewModel extends AndroidViewModel {
      *
      * @param application سياق التطبيق (Application Context) الممرر للـ AndroidViewModel.
      */
-    public UserViewModel(@NonNull Application application) {
+    public UserViewModel(@NonNull Application application, LiveData<List<MyUser>> allUsers) {
         super(application);
         repository = new UserRepository(application);
+        this.allUsers = allUsers;
     }
 
   public LiveData<MyUser>registerUser(MyUser user) {
@@ -48,103 +49,6 @@ public class UserViewModel extends AndroidViewModel {
      */
     public LiveData<List<MyUser>> getAllUsers() {
         return allUsers;
-    }
-
-    /*
-     * جلب مستخدم معين بناءً على معرفه الفريد (Key ID).
-     *
-     * @param keyId معرف المستخدم الفريد.
-     * @return كائن المستخدم المطلوب.
-     */
-    public LiveData<MyUser> getUserById(long keyId) {
-        return repository.getUserById(keyId);
-    }
-
-    /*
-     * جلب مستخدم حسب البريد الإلكتروني.
-     *
-     * @param email البريد الإلكتروني.
-     * @return المستخدم المطلوب كـ LiveData.
-     */
-    public LiveData<MyUser> getUserByEmail(String email) {
-        return repository.getUserByEmail(email);
-    }
-
-    /*
-     * البحث عن مستخدمين حسب الاسم الكامل.
-     *
-     * @param fullName الاسم الكامل.
-     * @return قائمة المستخدمين المطابقة.
-     */
-    public LiveData<List<MyUser>> getUsersByFullName(String fullName) {
-        return repository.getUsersByFullName(fullName);
-    }
-
-    /*
-     * البحث عن مستخدمين حسب رقم الهاتف.
-     *
-     * @param phone رقم الهاتف.
-     * @return قائمة المستخدمين المطابقة.
-     */
-    public LiveData<List<MyUser>> getUsersByPhone(String phone) {
-        return repository.getUsersByPhone(phone);
-    }
-
-    /*
-     * التحقق من البريد الإلكتروني وكلمة المرور لتسجيل الدخول.
-     *
-     * @param email البريد الإلكتروني.
-     * @param passw كلمة المرور.
-     * @return قائمة تحتوي على المستخدم إن وجد.
-     */
-    public List<MyUser> checkEmailPassw(String email, String passw) {
-        return repository.checkEmailPassw(email, passw);
-    }
-
-    /*
-     * فحص هل البريد الإلكتروني مسجل مسبقاً.
-     *
-     * @param email البريد الإلكتروني.
-     * @return كائن المستخدم إن وجد.
-     */
-    public MyUser checkEmail(String email) {
-        return repository.checkEmail(email);
-    }
-
-    /*
-     * إدراج مستخدم أو عدة مستخدمين جدد عبر المستودع.
-     *
-     * @param users المستخدمون المراد إضافتهم.
-     */
-    public void insert(MyUser... users) {
-        repository.insert(users);
-    }
-
-    /*
-     * تحديث بيانات مستخدم أو عدة مستخدمين عبر المستودع.
-     *
-     * @param users المستخدمون المراد تحديثهم.
-     */
-    public void update(MyUser... users) {
-        repository.update(users);
-    }
-
-    /*
-     * حذف مستخدم أو عدة مستخدمين عبر المستودع.
-     *
-     * @param users المستخدمون المراد حذفهم.
-     */
-    public void delete(MyUser... users) {
-        repository.delete(users);
-    }
-
-    /*
-     * حذف مستخدم محدد باستخدام معرفه الفريد (Key ID).
-     *
-     * @param keyId معرف المستخدم المراد حذفه.
-     */
-    public void deleteUserById(long keyId) {
-        repository.deleteUserById(keyId);
     }
 
 

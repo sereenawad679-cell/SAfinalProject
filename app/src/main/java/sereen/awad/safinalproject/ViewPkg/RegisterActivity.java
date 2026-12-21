@@ -140,23 +140,6 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-
-        // 3. استعمال العمليات التابعة لـ UserViewModel لفحص الإيميل وإضافة المستعمل MyUser
-            if (userViewModel.checkEmail(email) != null) {
-                etEmail.setError("This email is already registered");
-                etEmail.requestFocus();
-                return;
-            } else {
-                MyUser user = new MyUser();
-                user.setFullName(fullName);
-                user.setEmail(email);
-                user.setPassw(password);
-                user.setPhone(phone);
-                userViewModel.insert(user);
-//            Intent intent = new Intent(RegisterActivity.this, SignInActivity.class);
-//            startActivity(intent);
-                finish();
-            }
             MyUser newUser = new MyUser(fullName, email, password, phone);
         //LiveData<MyUser> الخطوة 4 المباشرة
         //ارسال طلب التسجيل والمراقبة
