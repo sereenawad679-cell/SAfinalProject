@@ -34,7 +34,7 @@ public class SplashScreenActivity extends AppCompatActivity {
                 Intent intent = new Intent(SplashScreenActivity.this, SignInActivity.class);
                 startActivity(intent);
                 finish();
-            }, 1250);
+            }, 2500);
         }
 
 

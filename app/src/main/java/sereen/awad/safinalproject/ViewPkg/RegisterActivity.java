@@ -17,7 +17,7 @@ import androidx.lifecycle.ViewModelProvider;
 import java.util.regex.Pattern;
 
 import sereen.awad.safinalproject.R;
-import sereen.awad.safinalproject.ViewModel.UserViewModel;
+import sereen.awad.safinalproject.viewmodel.UserViewModel;
 import sereen.awad.safinalproject.model.MyUserTable.MyUser;
 import sereen.awad.safinalproject.repositories.UserRepository;
 
