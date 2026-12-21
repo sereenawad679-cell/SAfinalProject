@@ -76,16 +76,20 @@ public class SignInActivity extends AppCompatActivity {
             passwordEditText.requestFocus();
             return;
         }
-        MyUser user = new MyUser();
-         userViewModel.login(email, password);
+/*استعمال عملية checkEmailPassw
+ * التابعة لuserViewModel
+ * الخاص بالمستعملMyUser والتي تعيد null إن لم يكن المستعمل موجودا حسب الايميل وكلمة السر
+ * */
+
+        MyUser user = (MyUser) userViewModel.checkEmailPassw(email, password);
         if (user != null) {
-            Toast.makeText(this, "Welcome back" + user.getFullName(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Welcome, " + user.getFullName(), Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(SignInActivity.this, MainActivity.class);
             startActivity(intent);
             finish();
         } else {
             Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
         }
-
     }
+
 }
