@@ -70,7 +70,8 @@ public class MainActivity extends AppCompatActivity {
     //استعمال كائن بناء القائمة get
     //inflate دالة بناء وفتح القائمة
     //اسم ملف القائمةmain_menu
-    public boolean onCreateOptionsMenu(Menu menu) {//دهس عملية بناء القائمة (من دوال دورة حياة النشاط)
+    public boolean onCreateOptionsMenu (Menu menu)
+    {//دهس عملية بناء القائمة (من دوال دورة حياة النشاط)
         getMenuInflater().inflate(R.menu.main_menu, menu);
         return true;
     }
@@ -79,7 +80,8 @@ public class MainActivity extends AppCompatActivity {
     //العنصر الذي تم الضغط عليه من القائمةitem
     //(if) فحص من العنصر الذي تم اختياره حسب ال id
     //مقطع رد الفعل لحدث الضغط على العنصر
-    public boolean onOptionsItemSelected(MenuItem item) {//دهس عملية معالجة حدث اختيار من القائمة
+    public boolean onOptionsItemSelected (MenuItem item)
+    {//دهس عملية معالجة حدث اختيار من القائمة
         if (item.getItemId() == R.id.itemSettings) {
             Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
             Intent i = new Intent(MainActivity.this, SettingsActivity.class);
@@ -101,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
     /**
      * بناء ديالوج *
      */
-    public void showYesNoDialog() {
+    public void showYesNoDialog () {
         // تجهيز بناء شباك حوار "ديالوغ" يتلقى بارمتر مؤشر للنشاط (اكتيفيتي) الحالي
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Log out");//تحديد العنوان
